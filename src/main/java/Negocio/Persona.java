@@ -14,6 +14,11 @@ public class Persona {
         this.telefono = telefono;
     }
 
+    public Persona() {
+    }
+    
+    
+
     public String getIdentificacion() {
         return identificacion;
     }

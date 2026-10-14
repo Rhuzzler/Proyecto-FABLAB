@@ -1,5 +1,5 @@
 package Negocio;
 
-public class Participante {
+public class Participante extends Persona{
     
 }
