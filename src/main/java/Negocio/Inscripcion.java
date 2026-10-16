@@ -8,7 +8,7 @@ public class Inscripcion {
     private Curso myCurso;
     private double porcentajeAsistencia;
     private double notaFinal;
-    private String estado;        // Inscrito, Retirado, Aprobado, No aprobado
+    private String estado; // Inscrito, Retirado, Aprobado, No aprobado
     private boolean certificado;
     private String causaNoCertificado; // motivo si no se certifica
 
