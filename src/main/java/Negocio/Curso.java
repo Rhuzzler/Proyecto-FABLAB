@@ -4,7 +4,6 @@ public class Curso {
     
     private String nombre;
     private String areaTecnologica;
-    private Laboratorio myLaboratorio;
     private int cupos; //Participantes maximos que pueden entrar
     private String fechaIni; 
     private String fechaFin; 
@@ -14,5 +13,131 @@ public class Curso {
     private String entidadSolicitante;
     private String estado; // programado, inscripciones abiertas, en formación, finalizado o cancelado
     private Instructor myInstructor;
+    private Laboratorio myLaboratorio;
+    private Inscripcion[] myInscripciones;
 
+    public Curso(String nombre, String areaTecnologica, Laboratorio myLaboratorio, int cupos, String fechaIni, String fechaFin, String horarioIni, String horarioFin, String poblacionObj, String entidadSolicitante, String estado, Instructor myInstructor, Inscripcion[] myInscripciones) {
+        this.nombre = nombre;
+        this.areaTecnologica = areaTecnologica;
+        this.myLaboratorio = myLaboratorio;
+        this.cupos = cupos;
+        this.fechaIni = fechaIni;
+        this.fechaFin = fechaFin;
+        this.horarioIni = horarioIni;
+        this.horarioFin = horarioFin;
+        this.poblacionObj = poblacionObj;
+        this.entidadSolicitante = entidadSolicitante;
+        this.estado = "Programado"; // Una vez se crea un nuevo curso, su estado por defecto es programado 
+        this.myInstructor = myInstructor;
+        this.myInscripciones = myInscripciones;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getAreaTecnologica() {
+        return areaTecnologica;
+    }
+
+    public void setAreaTecnologica(String areaTecnologica) {
+        this.areaTecnologica = areaTecnologica;
+    }
+
+    public Laboratorio getMyLaboratorio() {
+        return myLaboratorio;
+    }
+
+    public void setMyLaboratorio(Laboratorio myLaboratorio) {
+        this.myLaboratorio = myLaboratorio;
+    }
+
+    public int getCupos() {
+        return cupos;
+    }
+
+    public void setCupos(int cupos) {
+        this.cupos = cupos;
+    }
+
+    public String getFechaIni() {
+        return fechaIni;
+    }
+
+    public void setFechaIni(String fechaIni) {
+        this.fechaIni = fechaIni;
+    }
+
+    public String getFechaFin() {
+        return fechaFin;
+    }
+
+    public void setFechaFin(String fechaFin) {
+        this.fechaFin = fechaFin;
+    }
+
+    public String getHorarioIni() {
+        return horarioIni;
+    }
+
+    public void setHorarioIni(String horarioIni) {
+        this.horarioIni = horarioIni;
+    }
+
+    public String getHorarioFin() {
+        return horarioFin;
+    }
+
+    public void setHorarioFin(String horarioFin) {
+        this.horarioFin = horarioFin;
+    }
+
+    public String getPoblacionObj() {
+        return poblacionObj;
+    }
+
+    public void setPoblacionObj(String poblacionObj) {
+        this.poblacionObj = poblacionObj;
+    }
+
+    public String getEntidadSolicitante() {
+        return entidadSolicitante;
+    }
+
+    public void setEntidadSolicitante(String entidadSolicitante) {
+        this.entidadSolicitante = entidadSolicitante;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
+    public Instructor getMyInstructor() {
+        return myInstructor;
+    }
+
+    public void setMyInstructor(Instructor myInstructor) {
+        this.myInstructor = myInstructor;
+    }
+
+    public Inscripcion[] getMyInscripciones() {
+        return myInscripciones;
+    }
+
+    public void setMyInscripciones(Inscripcion[] myInscripciones) {
+        this.myInscripciones = myInscripciones;
+    }
+    
+    
+    
+    
+    
 }
