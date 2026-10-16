@@ -1,6 +1,6 @@
 package Negocio;
 
-public class Laboratorio {
+public class Laboratorio{
 
     private String codigo;
     private String nombre;
@@ -10,7 +10,7 @@ public class Laboratorio {
     private int numRecursos; // contador
     private String estado; // Disponible, Ocupado o Mantenimiento
 
-    public Laboratorio(String codigo, String nombre, String tipoLab, int capacidadMax) {
+    public Laboratorio(String codigo, String nombre, String tipoLab, int capacidadMax){
         this.codigo = codigo;
         this.nombre = nombre;
         this.tipoLab = tipoLab;
