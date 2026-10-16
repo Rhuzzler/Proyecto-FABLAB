@@ -3,7 +3,7 @@ package Negocio;
 public class FabLab {
     
     
-    private Laboratorio[] myLaboratorio;
+    private Laboratorio[] myLaboratorios;
     private Curso[] myCursos;
     private Persona[] myPersonas; // Instructores y participantes
     private Inscripcion[] myInscripciones;
@@ -16,7 +16,7 @@ public class FabLab {
     private int numInscripciones;
 
     public FabLab(){
-        this.myLaboratorio = new Laboratorio[5]; // Son 5 laboratorios fijos
+        this.myLaboratorios = new Laboratorio[5]; // Son 5 laboratorios fijos
         this.myCursos = new Curso[50];
         this.myPersonas = new Persona[100]; // Valores por default establecidos para arrancar el programa 
         this.myInscripciones = new Inscripcion[500];
@@ -26,12 +26,12 @@ public class FabLab {
         this.numInscripciones = 0;
     }
     
-    public Laboratorio[] getMyLaboratorio() {
-        return myLaboratorio;
+    public Laboratorio[] getMyLaboratorios() {
+        return myLaboratorios;
     }
 
-    public void setMyLaboratorio(Laboratorio[] myLaboratorio) {
-        this.myLaboratorio = myLaboratorio;
+    public void setMyLaboratorios(Laboratorio[] myLaboratorios) {
+        this.myLaboratorios = myLaboratorios;
     }
 
     public Curso[] getMyCursos() {
@@ -58,7 +58,14 @@ public class FabLab {
         this.myInscripciones = myInscripciones;
     }
 
+    
     // Requerimientos funcionales
+    
+    // Iniciar fablab
+    
+    public void iniciarFablab(){
+        
+    }
     
     // Crear curso
     
@@ -113,7 +120,80 @@ public class FabLab {
         return null;
     }
     
+    // Gestionar la inscripción de participantes
     
+    public String registrarPersona(String id, String nombre, String correo, String telefono,
+            String vinculacion, String entidadProcedencia, String poblacion){
+        return "";
+    }
     
+    public String inscribirParticipante(String idPersona, String codCurso){
+        return "";
+    }
+    
+    private boolean verificarCupoDisponible(Curso myCurso){
+        return false;
+    }
+    
+    private boolean verificarYaInscrito(Curso myCurso, Persona myPersona){
+        return false;
+    }
+    
+    private boolean verificarPoblacionObjetivo(Curso myCurso, Persona myPersona){
+        return false;
+    }
+    
+    // Preparar e iniciar un curso
+    
+    public String iniciarCurso(String codCurso, String[] codRecursos, int[] cantidades){
+        return "";
+    }
+    
+    private boolean verificarRecursosDisponibles(Laboratorio myLab, String[] codRecursos, int[] cantidades){
+        return false;
+    }
+    
+    // Cerrar el curso y conciliar recursos
+    
+    public String conciliarRecurso(String codCurso, String codRecurso, int buenos, int danados, int perdidos){
+        return "";
+    }
+    
+    private boolean verificarConciliacion(int entregados, int buenos, int danados, int perdidos){
+        return false;
+    }
+    
+    public String cerrarCurso(String codCurso){
+        return "";
+    }
+    
+    // Finalizar la formación y certificacion
+    
+    public String registrarResultadoParticipante(String codCurso, String idPersona,
+            double asistencia, double notaFinal){
+        return "";
+    }
+    
+    private boolean verificarCertificacion(double asistencia, double notaFinal){
+        return false;
+    }
+    
+    public String finalizarCurso(String codCurso){
+        return "";
+    }
+    
+    // Consultas e informes
+    
+    public String darInformeCurso(String codCurso){
+        return "";
+    }
+    
+    public String darInformeInventarioLaboratorio(String codLab){
+        return "";
+    }
+    
+    public String darInformeConsolidado(){
+        return "";
+    }
     
 }
