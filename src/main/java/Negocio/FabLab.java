@@ -57,14 +57,17 @@ public class FabLab {
     public void setMyInscripciones(Inscripcion[] myInscripciones) {
         this.myInscripciones = myInscripciones;
     }
-
     
     // Requerimientos funcionales
     
-    // Iniciar fablab
+    // Iniciar fablab - Rf 1
     
     public void iniciarFablab(){
         
+    }
+    
+    public String consultarLaboratorio(String codLab){
+        return "";    
     }
     
     // Crear curso
