@@ -1,117 +1,97 @@
 package Negocio;
 
-public class Recurso {
+public class Inscripcion {
 
-    private String identificacion;
-    private String descripcion;
-    private String tipoRecurso; // Equipo o Material
-    private double valorUnitario;
-    private int cantTotal;
-    private int cantDisponible;
-    private int cantEnUso;
-    private int cantDanada;
-    private int cantPerdida;
-    private String estado; // Disponible, En uso, Danado, Fuera de servicio
+    private String numero;
+    private String fechaInscripcion;
+    private Participante myParticipante;
+    private Curso myCurso;
+    private double porcentajeAsistencia;
+    private double notaFinal;
+    private String estado;        // Inscrito, Retirado, Aprobado, No aprobado
+    private boolean certificado;
+    private String causaNoCertificado; // motivo si no se certifica
 
-    public Recurso(String identificacion, String descripcion, String tipoRecurso,
-            int cantTotal, double valorUnitario){
-        this.identificacion = identificacion;
-        this.descripcion = descripcion;
-        this.tipoRecurso = tipoRecurso;
-        this.cantTotal = cantTotal;
-        this.valorUnitario = valorUnitario;
-        this.cantDisponible = cantTotal; // al iniciar, toda la existencia está disponible
-        this.cantEnUso = 0;
-        this.cantDanada = 0;
-        this.cantPerdida = 0;
-        this.estado = "Disponible";
+    public Inscripcion(String numero, String fechaInscripcion,
+            Participante myParticipante, Curso myCurso){
+        this.numero = numero;
+        this.fechaInscripcion = fechaInscripcion;
+        this.myParticipante = myParticipante;
+        this.myCurso = myCurso;
+        this.porcentajeAsistencia = 0;
+        this.notaFinal = 0;
+        this.estado = "Inscrito";
+        this.certificado = false;
+        this.causaNoCertificado = "";
     }
 
-    public String getIdentificacion() {
-        return identificacion;
+    public String getNumero(){
+        return numero;
     }
 
-    public void setIdentificacion(String identificacion) {
-        this.identificacion = identificacion;
+    public void setNumero(String numero){
+        this.numero = numero;
     }
 
-    public String getDescripcion() {
-        return descripcion;
+    public String getFechaInscripcion(){
+        return fechaInscripcion;
     }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+    public void setFechaInscripcion(String fechaInscripcion){
+        this.fechaInscripcion = fechaInscripcion;
     }
 
-    public String getTipoRecurso() {
-        return tipoRecurso;
+    public Participante getMyParticipante(){
+        return myParticipante;
     }
 
-    public void setTipoRecurso(String tipoRecurso) {
-        this.tipoRecurso = tipoRecurso;
+    public void setMyParticipante(Participante myParticipante){
+        this.myParticipante = myParticipante;
     }
 
-    public double getValorUnitario() {
-        return valorUnitario;
+    public Curso getMyCurso(){
+        return myCurso;
     }
 
-    public void setValorUnitario(double valorUnitario) {
-        this.valorUnitario = valorUnitario;
+    public void setMyCurso(Curso myCurso){
+        this.myCurso = myCurso;
     }
 
-    public int getCantTotal() {
-        return cantTotal;
+    public double getPorcentajeAsistencia(){
+        return porcentajeAsistencia;
     }
 
-    public int getCantDisponible() {
-        return cantDisponible;
+    public double getNotaFinal(){
+        return notaFinal;
     }
 
-    public int getCantEnUso() {
-        return cantEnUso;
-    }
-
-    public int getCantDanada() {
-        return cantDanada;
-    }
-
-    public int getCantPerdida() {
-        return cantPerdida;
-    }
-
-    public String getEstado() {
+    public String getEstado(){
         return estado;
     }
 
-    public void setEstado(String estado) {
-        this.estado = estado;
+    public boolean isCertificado(){
+        return certificado;
     }
-    
+
+    public String getCausaNoCertificado(){
+        return causaNoCertificado;
+    }
+
     // metodos
-    
-    // Verifica si hay al menos la cantidad solicitada disponible
-    public boolean verificarDisponibilidad(int cantidad) {
+
+    // Registra la asistencia y la nota final del participante en este curso
+    public boolean registrarResultado(double asistencia, double nota){
         return false;
     }
 
-    // Entrega unidades: disminuye la cantidad disponible y aumenta la cantidad en uso
-    public boolean entregarUnidades(int cantidad) {
+    // Determina si el participante obtiene certificado (asistencia >= 80% y nota >= 3.0)
+    public boolean verificarCertificacion(){
         return false;
     }
 
-    // Concilia la devolución: actualiza disponibles, dañadas y perdidas según lo devuelto
-    public boolean conciliarUnidades(int buenas, int danadas, int perdidas) {
-        return false;
-    }
-
-    // Calcula el costo estimado de las unidades dañadas (30% del valor unitario por unidad)
-    public double calcularCostoDanos() {
-        return 0;
-    }
-
-    // Calcula el valor de las unidades perdidas (cantidad perdida por valor unitario)
-    public double calcularValorPerdidas() {
-        return 0;
+    // Devuelve la causa por la cual el participante no fue certificado
+    public String darCausaNoCertificado(){
+        return "";
     }
     
 }
