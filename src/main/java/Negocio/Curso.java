@@ -16,7 +16,9 @@ public class Curso {
     private Laboratorio myLaboratorio;
     private Inscripcion[] myInscripciones;
 
-    public Curso(String nombre, String areaTecnologica, Laboratorio myLaboratorio, int cupos, String fechaIni, String fechaFin, String horarioIni, String horarioFin, String poblacionObj, String entidadSolicitante, String estado, Instructor myInstructor, Inscripcion[] myInscripciones) {
+    public Curso(String nombre, String areaTecnologica, Laboratorio myLaboratorio, int cupos,
+            String fechaIni, String fechaFin, String horarioIni, String horarioFin, String poblacionObj,
+            String entidadSolicitante, Instructor myInstructor) {
         this.nombre = nombre;
         this.areaTecnologica = areaTecnologica;
         this.myLaboratorio = myLaboratorio;
@@ -27,9 +29,9 @@ public class Curso {
         this.horarioFin = horarioFin;
         this.poblacionObj = poblacionObj;
         this.entidadSolicitante = entidadSolicitante;
-        this.estado = "Programado"; // Una vez se crea un nuevo curso, su estado por defecto es programado 
+        this.estado = "Programado"; // No se recibe un estado, al crear un nuevo curso el estado por default es "Programado"
         this.myInstructor = myInstructor;
-        this.myInscripciones = myInscripciones;
+        this.myInscripciones = new Inscripcion[cupos]; // Al crear un nuevo curso, este no tiene inscripciones, solo se establece el tamaño
     }
 
     public String getNombre() {
