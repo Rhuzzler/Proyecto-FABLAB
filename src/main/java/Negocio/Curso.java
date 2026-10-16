@@ -138,7 +138,21 @@ public class Curso {
         this.myInscripciones = myInscripciones;
     }
     
+    // Requerimientos funcionales
     
+    // *** El laboratorio existe, está DISPONIBLE y corresponde al área del curso ***
+    
+    public String verificarLabDisp(Laboratorio myLab){  // verificar si el laboratorio esta disponible
+        return "";
+    }
+    
+    private boolean buscarLaboratorio(Laboratorio myLab){ // Buscar si existe o no existe el laboratorio
+        return false;
+    }
+    
+    private boolean verificarAreaLab(Laboratorio myLab){ // se compara el myLab.getMyTipoLab con el this.areaTecnologica
+        return false;
+    } 
     
     
     
