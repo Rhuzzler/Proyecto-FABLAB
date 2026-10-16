@@ -2,7 +2,6 @@ package Negocio;
 
 public class FabLab {
     
-    
     private Laboratorio[] myLaboratorios;
     private Curso[] myCursos;
     private Persona[] myPersonas; // Instructores y participantes
@@ -79,7 +78,7 @@ public class FabLab {
     }
     
     
-    // *** El laboratorio existe, está DISPONIBLE y corresponde al área del curso ***
+    //  El laboratorio existe, está DISPONIBLE y corresponde al área del curso 
     
     private boolean verificarLabDisp(Laboratorio myLab){  // verificar si el laboratorio esta disponible - trabajarlo con un switch
         return false;
