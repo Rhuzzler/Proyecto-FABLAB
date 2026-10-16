@@ -16,6 +16,7 @@ public class Curso {
     private Instructor myInstructor;
     private Laboratorio myLaboratorio;
     private Inscripcion[] myInscripciones;
+    private int numInscritos; // contador
     
     public Curso(String nombre, String areaTecnologica, String codigo, Laboratorio myLaboratorio, int cupos,
             String fechaIni, String fechaFin, String horarioIni, String horarioFin, String poblacionObj,
@@ -25,6 +26,7 @@ public class Curso {
         this.codigo = codigo;
         this.myLaboratorio = myLaboratorio;
         this.cupos = cupos;
+        this.numInscritos = 0;
         this.fechaIni = fechaIni;
         this.fechaFin = fechaFin;
         this.horarioIni = horarioIni;
@@ -36,6 +38,10 @@ public class Curso {
         this.myInscripciones = new Inscripcion[cupos]; // Al crear un nuevo curso, este no tiene inscripciones, solo se establece el tamaño
     }
 
+    public int getNumInscritos(){
+        return numInscritos;
+    }
+    
     public String getCodigo() {
         return codigo;
     }
@@ -146,6 +152,25 @@ public class Curso {
 
     public void setMyInscripciones(Inscripcion[] myInscripciones) {
         this.myInscripciones = myInscripciones;
+    }
+    
+    // metodos
+    
+    public int darCuposDisponibles(){ // Calcula y devuelve cuántos cupos quedan libres (cupos máximos - inscritos actuales)
+        return 0;
+    }
+    
+    public boolean verificarCruceConHorario(String fechaIni, String fechaFin,
+            String horarioIni, String horarioFin) { // Verifica si este curso se cruza en fechas y horario con el rango recibido
+        return false;
+    }
+    
+    public boolean verificarPersonaInscrita(String idPersona) { // Verifica si una persona (por su id) ya está inscrita en este curso
+        return false;
+    }
+    
+    public boolean agregarInscripcion(Inscripcion myInscripcion) { // Agrega una inscripción al arreglo del curso y aumenta el contador de inscritos
+        return false; // devuelve false si ya no hay cupo
     }
     
 }
