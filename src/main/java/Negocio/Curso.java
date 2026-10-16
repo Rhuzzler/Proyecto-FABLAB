@@ -4,6 +4,7 @@ public class Curso {
     
     private String nombre;
     private String areaTecnologica;
+    private String codigo;
     private int cupos; //Participantes maximos que pueden entrar
     private String fechaIni; 
     private String fechaFin; 
@@ -15,12 +16,13 @@ public class Curso {
     private Instructor myInstructor;
     private Laboratorio myLaboratorio;
     private Inscripcion[] myInscripciones;
-
-    public Curso(String nombre, String areaTecnologica, Laboratorio myLaboratorio, int cupos,
+    
+    public Curso(String nombre, String areaTecnologica, String codigo, Laboratorio myLaboratorio, int cupos,
             String fechaIni, String fechaFin, String horarioIni, String horarioFin, String poblacionObj,
             String entidadSolicitante, Instructor myInstructor) {
         this.nombre = nombre;
         this.areaTecnologica = areaTecnologica;
+        this.codigo = codigo;
         this.myLaboratorio = myLaboratorio;
         this.cupos = cupos;
         this.fechaIni = fechaIni;
@@ -34,6 +36,14 @@ public class Curso {
         this.myInscripciones = new Inscripcion[cupos]; // Al crear un nuevo curso, este no tiene inscripciones, solo se establece el tamaño
     }
 
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+    
     public String getNombre() {
         return nombre;
     }
@@ -137,23 +147,5 @@ public class Curso {
     public void setMyInscripciones(Inscripcion[] myInscripciones) {
         this.myInscripciones = myInscripciones;
     }
-    
-    // Requerimientos funcionales
-    
-    // *** El laboratorio existe, está DISPONIBLE y corresponde al área del curso ***
-    
-    public String verificarLabDisp(Laboratorio myLab){  // verificar si el laboratorio esta disponible
-        return "";
-    }
-    
-    private boolean buscarLaboratorio(Laboratorio myLab){ // Buscar si existe o no existe el laboratorio
-        return false;
-    }
-    
-    private boolean verificarAreaLab(Laboratorio myLab){ // se compara el myLab.getMyTipoLab con el this.areaTecnologica
-        return false;
-    } 
-    
-    
     
 }
