@@ -1,7 +1,7 @@
 package Negocio;
 
 public class Participante extends Persona{
-     private String nomEntidad;//nombre de la organización(si aplica)
+    private String nomEntidad;//nombre de la organización(si aplica)
     private String tipoPob;//vulnerable, general o empresarial
     private String tipComunidad; // Estudiante ufps, docente ufps, externo
 
