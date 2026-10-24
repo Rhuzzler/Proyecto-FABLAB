@@ -1,6 +1,6 @@
 package Negocio;
 
-public class Persona {
+public class Persona{
     
     private String identificacion;
     private String nombre;
@@ -16,8 +16,6 @@ public class Persona {
 
     public Persona() {
     }
-    
-    
 
     public String getIdentificacion() {
         return identificacion;
@@ -51,29 +49,18 @@ public class Persona {
         this.telefono = telefono;
     }
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    public boolean equals(Object obj){
+        
+        Persona myP = (Persona) obj; // Casting
+        
+        if(this.identificacion.equals(myP.getIdentificacion())){
+            return true;
+        }
+        
+        return false;
+    }
+
+    public int hashCode(){ // valor unico del objeto
+        return this.identificacion.hashCode();
+    }
 }
-
-
-
-
-
-

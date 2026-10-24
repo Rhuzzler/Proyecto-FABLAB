@@ -114,4 +114,19 @@ public class Recurso {
         return 0;
     }
     
+    public int hashCode(){
+        return this.identificacion.hashCode();
+    }
+    
+    public boolean equals(Object obj){
+        
+        Recurso myR = (Recurso) obj;
+        
+        if(this.identificacion.equals(myR.getIdentificacion())){
+            return true;
+        }
+        
+        return false;
+    }
+    
 }

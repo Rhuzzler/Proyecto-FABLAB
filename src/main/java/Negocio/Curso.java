@@ -1,4 +1,5 @@
 package Negocio;
+import java.util.*;
 
 public class Curso {
     
@@ -15,8 +16,7 @@ public class Curso {
     private String estado; // programado, inscripciones abiertas, en formación, finalizado o cancelado
     private Instructor myInstructor;
     private Laboratorio myLaboratorio;
-    private Inscripcion[] myInscripciones;
-    private int numInscritos; // contador
+    private HashSet<Inscripcion> myInscripciones;
     
     public Curso(String nombre, String areaTecnologica, String codigo, Laboratorio myLaboratorio, int cupos,
             String fechaIni, String fechaFin, String horarioIni, String horarioFin, String poblacionObj,
@@ -26,7 +26,6 @@ public class Curso {
         this.codigo = codigo;
         this.myLaboratorio = myLaboratorio;
         this.cupos = cupos;
-        this.numInscritos = 0;
         this.fechaIni = fechaIni;
         this.fechaFin = fechaFin;
         this.horarioIni = horarioIni;
@@ -35,11 +34,7 @@ public class Curso {
         this.entidadSolicitante = entidadSolicitante;
         this.estado = "Programado"; // No se recibe un estado, al crear un nuevo curso el estado por default es "Programado"
         this.myInstructor = myInstructor;
-        this.myInscripciones = new Inscripcion[cupos]; // Al crear un nuevo curso, este no tiene inscripciones, solo se establece el tamaño
-    }
-
-    public int getNumInscritos(){
-        return numInscritos;
+        this.myInscripciones = new HashSet<>(); // Al crear un nuevo curso, este no tiene inscripciones
     }
     
     public String getCodigo() {
@@ -146,14 +141,14 @@ public class Curso {
         this.myInstructor = myInstructor;
     }
 
-    public Inscripcion[] getMyInscripciones() {
+    public HashSet<Inscripcion> getMyInscripciones() {
         return myInscripciones;
     }
 
-    public void setMyInscripciones(Inscripcion[] myInscripciones) {
+    public void setMyInscripciones(HashSet<Inscripcion> myInscripciones) {
         this.myInscripciones = myInscripciones;
     }
-    
+
     // metodos
     
     public int darCuposDisponibles(){ // Calcula y devuelve cuántos cupos quedan libres (cupos máximos - inscritos actuales)
@@ -169,8 +164,27 @@ public class Curso {
         return false;
     }
     
-    public boolean agregarInscripcion(Inscripcion myInscripcion) { // Agrega una inscripción al arreglo del curso y aumenta el contador de inscritos
+    public boolean agregarInscripcion(Inscripcion myInscripcion) { // Agrega una inscripción al conjunto del curso
         return false; // devuelve false si ya no hay cupo
+    }
+    
+    public int getNumInscritos(){
+        return myInscripciones.size();
+    }
+    
+    public int hashCode(){
+        return this.codigo.hashCode();
+    }
+    
+    public boolean equals(Object obj){
+        
+        Curso myC = (Curso) obj;
+        
+        if(this.codigo.equals(myC.getCodigo())){
+            return true;
+        }
+        
+        return false;
     }
     
 }

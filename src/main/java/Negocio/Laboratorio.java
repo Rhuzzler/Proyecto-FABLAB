@@ -1,4 +1,5 @@
 package Negocio;
+import java.util.*;
 
 public class Laboratorio{
 
@@ -6,8 +7,7 @@ public class Laboratorio{
     private String nombre;
     private String tipoLab;
     private int capacidadMax;
-    private Recurso[] myRecursos;
-    private int numRecursos; // contador
+    private HashSet<Recurso> myRecursos;
     private String estado; // Disponible, Ocupado o Mantenimiento
 
     public Laboratorio(String codigo, String nombre, String tipoLab, int capacidadMax){
@@ -15,8 +15,7 @@ public class Laboratorio{
         this.nombre = nombre;
         this.tipoLab = tipoLab;
         this.capacidadMax = capacidadMax;
-        this.myRecursos = new Recurso[10]; // capacidad para guardar hasta 10 recursos por laboratorio (decisión personal al notar que el laboratorio con mas recursos cuenta con 5)
-        this.numRecursos = 0;
+        this.myRecursos = new HashSet<>();
         this.estado = "Disponible"; // todos inician disponibles
     }
 
@@ -47,17 +46,17 @@ public class Laboratorio{
     public int getCapacidadMax(){
         return capacidadMax;
     }
+    
+    public HashSet<Recurso> getMyRecursos(){
+        return myRecursos;
+    }
 
     public void setCapacidadMax(int capacidadMax){
         this.capacidadMax = capacidadMax;
     }
 
-    public Recurso[] getMyRecursos(){
-        return myRecursos;
-    }
-
-    public int getNumRecursos(){
-        return numRecursos;
+    public void setMyRecursos(HashSet<Recurso> myRecursos) {
+        this.myRecursos = myRecursos;
     }
 
     public String getEstado(){
@@ -70,7 +69,7 @@ public class Laboratorio{
 
     // métodos
 
-    // Agrega un recurso al inventario del laboratorio, devuelve false si no hay espacio
+    // Agrega un recurso al inventario del laboratorio, devuelve false si ya existe uno con ese código
     public boolean agregarRecurso(Recurso myRecurso){
         return false;
     }
@@ -104,4 +103,9 @@ public class Laboratorio{
     public double calcularValorAfectaciones(){
         return 0;
     }
+    
+    public int getNumRecursos(){
+        return myRecursos.size();
+    }
+    
 }

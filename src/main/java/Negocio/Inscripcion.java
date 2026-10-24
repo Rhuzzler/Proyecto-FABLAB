@@ -94,4 +94,19 @@ public class Inscripcion {
         return "";
     }
     
+    public int hashCode(){
+        return this.numero.hashCode();
+    }
+    
+    public boolean equals(Object obj){
+        
+        Inscripcion myInscrip = (Inscripcion) obj;
+        
+        if (this.numero.equals(myInscrip.getNumero())){
+            return true;
+        }
+        
+        return false;
+    }
+    
 }

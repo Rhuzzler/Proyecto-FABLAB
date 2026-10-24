@@ -1,59 +1,49 @@
 package Negocio;
+import java.util.*;
 
 public class FabLab {
     
-    private Laboratorio[] myLaboratorios;
-    private Curso[] myCursos;
-    private Persona[] myPersonas; // Instructores y participantes
-    private Inscripcion[] myInscripciones;
-    
-    // contadores
-    
-    private int numLaboratorios;
-    private int numCursos;
-    private int numPersonas;
-    private int numInscripciones;
+    private ArrayList<Laboratorio> myLaboratorios;
+    private HashSet<Curso> myCursos;
+    private HashSet<Persona> myPersonas; // Instructores y participantes
+    private HashSet<Inscripcion> myInscripciones;
 
-    public FabLab(){
-        this.myLaboratorios = new Laboratorio[5]; // Son 5 laboratorios fijos
-        this.myCursos = new Curso[50];
-        this.myPersonas = new Persona[100]; // Valores por default establecidos para arrancar el programa 
-        this.myInscripciones = new Inscripcion[500];
-        this.numLaboratorios = 0;
-        this.numCursos = 0;
-        this.numPersonas = 0;
-        this.numInscripciones = 0;
+    public FabLab() {
+        this.myLaboratorios = new ArrayList<>(5); // 5 laboratorios fijos
+        this.myCursos = new HashSet<>();
+        this.myPersonas = new HashSet<>();
+        this.myInscripciones = new HashSet<>();
     }
     
-    public Laboratorio[] getMyLaboratorios() {
+    public ArrayList<Laboratorio> getMyLaboratorios() {
         return myLaboratorios;
     }
 
-    public void setMyLaboratorios(Laboratorio[] myLaboratorios) {
+    public void setMyLaboratorios(ArrayList<Laboratorio> myLaboratorios) {
         this.myLaboratorios = myLaboratorios;
     }
 
-    public Curso[] getMyCursos() {
+    public HashSet<Curso> getMyCursos() {
         return myCursos;
     }
 
-    public void setMyCursos(Curso[] myCursos) {
+    public void setMyCursos(HashSet<Curso> myCursos) {
         this.myCursos = myCursos;
     }
 
-    public Persona[] getMyPersonas() {
+    public HashSet<Persona> getMyPersonas() {
         return myPersonas;
     }
 
-    public void setMyPersonas(Persona[] myPersonas) {
+    public void setMyPersonas(HashSet<Persona> myPersonas) {
         this.myPersonas = myPersonas;
     }
 
-    public Inscripcion[] getMyInscripciones() {
+    public HashSet<Inscripcion> getMyInscripciones() {
         return myInscripciones;
     }
 
-    public void setMyInscripciones(Inscripcion[] myInscripciones) {
+    public void setMyInscripciones(HashSet<Inscripcion> myInscripciones) {
         this.myInscripciones = myInscripciones;
     }
     

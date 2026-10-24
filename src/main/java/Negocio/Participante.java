@@ -38,11 +38,7 @@ public class Participante extends Persona{
     public void setTipComunidad(String tipComunidad) {
         this.tipComunidad = tipComunidad;
     }
-    
-    
-    
-    
-    
+     
 }
 
 
