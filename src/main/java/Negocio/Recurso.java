@@ -6,24 +6,17 @@ public class Recurso {
     private String descripcion;
     private String tipoRecurso; // Equipo o Material
     private double valorUnitario;
-    private int cantTotal;
-    private int cantDisponible;
-    private int cantEnUso;
-    private int cantDanada;
-    private int cantPerdida;
+    private int[] Cantidades; // 0 -> cantDisponible // 1 -> cantUso // 2 -> CantDañada // 3 -> cantPerdida
     private String estado; // Disponible, En uso, Danado, Fuera de servicio
 
     public Recurso(String identificacion, String descripcion, String tipoRecurso,
             int cantTotal, double valorUnitario){
         this.identificacion = identificacion;
         this.descripcion = descripcion;
-        this.tipoRecurso = tipoRecurso;
-        this.cantTotal = cantTotal;
+        this.tipoRecurso = tipoRecurso;;
         this.valorUnitario = valorUnitario;
-        this.cantDisponible = cantTotal; // al iniciar, toda la existencia está disponible
-        this.cantEnUso = 0;
-        this.cantDanada = 0;
-        this.cantPerdida = 0;
+        this.Cantidades = new int[4]; // 0 -> cantDisponible // 1 -> cantUso // 2 -> CantDañada // 3 -> cantPerdida
+        this.Cantidades[0] = cantTotal;
         this.estado = "Disponible";
     }
 
@@ -59,26 +52,14 @@ public class Recurso {
         this.valorUnitario = valorUnitario;
     }
 
-    public int getCantTotal(){
-        return cantTotal;
+    public int[] getCantidades() {
+        return Cantidades;
     }
 
-    public int getCantDisponible(){
-        return cantDisponible;
+    public void setCantidades(int[] Cantidades) {
+        this.Cantidades = Cantidades;
     }
-
-    public int getCantEnUso(){
-        return cantEnUso;
-    }
-
-    public int getCantDanada(){
-        return cantDanada;
-    }
-
-    public int getCantPerdida(){
-        return cantPerdida;
-    }
-
+  
     public String getEstado(){
         return estado;
     }
@@ -88,6 +69,12 @@ public class Recurso {
     }
     
     // metodos
+    
+    //Calcular la cantidad total de este recurso
+    public int calcularTotalCant(){
+        return this.Cantidades[0] + this.Cantidades[1] + this.Cantidades[2] + this.Cantidades[3];
+    }
+    
     
     // Verifica si hay al menos la cantidad solicitada disponible
     public boolean verificarDisponibilidad(int cantidad){

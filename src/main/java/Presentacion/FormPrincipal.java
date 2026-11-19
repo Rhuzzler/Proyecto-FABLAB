@@ -1,22 +1,20 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package Presentacion;
+import Negocio.FabLab;
 
-/**
- *
- * @author PUPY
- */
 public class FormPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormPrincipal.class.getName());
-
+    private FabLab myFabLab;
     /**
      * Creates new form FormPrincipal
      */
     public FormPrincipal() {
         initComponents();
+        this.myFabLab = new FabLab();
+    }
+
+    public FabLab getMyFabLab() {
+        return myFabLab;
     }
 
     /**
@@ -42,18 +40,25 @@ public class FormPrincipal extends javax.swing.JFrame {
         label1.setText("FABLAB UFPS");
 
         cmdInventario.setText("INVENTARIO");
+        cmdInventario.addActionListener(this::cmdInventarioActionPerformed);
 
         cmdProgramarCurso.setText("PROGRAMAR CURSO");
+        cmdProgramarCurso.addActionListener(this::cmdProgramarCursoActionPerformed);
 
         cmdInscripciones.setText("INSCRIPCIONES");
+        cmdInscripciones.addActionListener(this::cmdInscripcionesActionPerformed);
 
         cmdIniciarCerrarCurso.setText("INICIAR / CERRAR CURSO");
+        cmdIniciarCerrarCurso.addActionListener(this::cmdIniciarCerrarCursoActionPerformed);
 
         cmdResultadosCertificacion.setText("RESULTADOS Y CERTIFICACIÓN");
+        cmdResultadosCertificacion.addActionListener(this::cmdResultadosCertificacionActionPerformed);
 
         cmdInformes.setText("INFORMES");
+        cmdInformes.addActionListener(this::cmdInformesActionPerformed);
 
         cmdSalir.setText("SALIR");
+        cmdSalir.addActionListener(this::cmdSalirActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -100,6 +105,47 @@ public class FormPrincipal extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cmdInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdInventarioActionPerformed
+        // TODO add your handling code here:
+        FormInventario myInventario = new FormInventario(this);
+        myInventario.setVisible(true);
+    }//GEN-LAST:event_cmdInventarioActionPerformed
+
+    private void cmdProgramarCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdProgramarCursoActionPerformed
+        // TODO add your handling code here:
+        FormProgramarCurso myProgramarCurso = new FormProgramarCurso(this);
+        myProgramarCurso.setVisible(true);
+    }//GEN-LAST:event_cmdProgramarCursoActionPerformed
+
+    private void cmdInscripcionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdInscripcionesActionPerformed
+        // TODO add your handling code here:
+        FormInscripciones myInscripciones = new FormInscripciones(this);
+        myInscripciones.setVisible(true);
+    }//GEN-LAST:event_cmdInscripcionesActionPerformed
+
+    private void cmdIniciarCerrarCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdIniciarCerrarCursoActionPerformed
+        // TODO add your handling code here:
+        FormIniciarCerrar myIniciarCerrar = new FormIniciarCerrar(this);
+        myIniciarCerrar.setVisible(true);
+    }//GEN-LAST:event_cmdIniciarCerrarCursoActionPerformed
+
+    private void cmdResultadosCertificacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdResultadosCertificacionActionPerformed
+        // TODO add your handling code here:
+        FormResultados myResultados = new FormResultados(this);
+        myResultados.setVisible(true);
+    }//GEN-LAST:event_cmdResultadosCertificacionActionPerformed
+
+    private void cmdInformesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdInformesActionPerformed
+        // TODO add your handling code here:
+        FormInformes myInformes = new FormInformes(this);
+         myInformes.setVisible(true);
+    }//GEN-LAST:event_cmdInformesActionPerformed
+
+    private void cmdSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdSalirActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_cmdSalirActionPerformed
 
     /**
      * @param args the command line arguments

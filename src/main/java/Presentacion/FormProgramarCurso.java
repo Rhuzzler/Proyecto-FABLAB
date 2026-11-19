@@ -1,16 +1,22 @@
 package Presentacion;
+import javax.swing.JOptionPane;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 public class FormProgramarCurso extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormProgramarCurso.class.getName());
-
+    private FormPrincipal myPrincipal;
+    private static final DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     /**
      * Creates new form FormProgramarCurso
      */
-    public FormProgramarCurso() {
+    public FormProgramarCurso(FormPrincipal myP) {
         initComponents();
+        this.myPrincipal = myP;
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -20,15 +26,9 @@ public class FormProgramarCurso extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        label1 = new java.awt.Label();
-        txtCodigo = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
         label2 = new java.awt.Label();
         txtNombreCurso = new javax.swing.JTextField();
-        label3 = new java.awt.Label();
-        txtAreaTecnologica = new javax.swing.JTextField();
-        label4 = new java.awt.Label();
-        txtCodigoLaboratorio = new javax.swing.JTextField();
         label5 = new java.awt.Label();
         txtCupoMaximo = new javax.swing.JTextField();
         label6 = new java.awt.Label();
@@ -40,256 +40,389 @@ public class FormProgramarCurso extends javax.swing.JFrame {
         label9 = new java.awt.Label();
         txtHoraFin = new javax.swing.JTextField();
         label10 = new java.awt.Label();
-        txtPoblacionObjetivo = new javax.swing.JTextField();
         label11 = new java.awt.Label();
         txtEntidad = new javax.swing.JTextField();
         label12 = new java.awt.Label();
-        txtIdInstructor = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
-        txaResultado = new javax.swing.JTextArea();
+        txtAResultado = new javax.swing.JTextArea();
         cmdProgramarCurso = new javax.swing.JButton();
-        cmdLimpiar = new javax.swing.JButton();
         cmdVolver = new javax.swing.JButton();
         label13 = new java.awt.Label();
         label14 = new java.awt.Label();
+        label15 = new java.awt.Label();
+        cmbLaboratorioCurso = new javax.swing.JComboBox<>();
+        cmbAreaCurso = new javax.swing.JComboBox<>();
+        label3 = new java.awt.Label();
+        cmbInstructor = new javax.swing.JComboBox<>();
+        cmbPoblacionObj = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-
-        label1.setName(""); // NOI18N
-        label1.setText("CODIGO");
-
-        txtCodigo.addActionListener(this::txtCodigoActionPerformed);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(202, 140, -1, -1));
 
         label2.setName(""); // NOI18N
-        label2.setText("NOMBRE DEL CURSO");
+        label2.setText("ÁREA TECNOLÓGICA DEL CURSO:");
+        getContentPane().add(label2, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 50, -1, -1));
+        getContentPane().add(txtNombreCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 186, -1));
 
-        label3.setText("AREA TECNOLÓGICA");
+        label5.setText("CUPO MÁXIMO:");
+        getContentPane().add(label5, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 130, -1, -1));
+        getContentPane().add(txtCupoMaximo, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 160, 89, -1));
 
-        label4.setText("CODIGO DEL LABORATORIO");
+        label6.setText("FECHA DE INICIO (DD/MM/YYYY):");
+        getContentPane().add(label6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, -1, -1));
+        getContentPane().add(txtFechaInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 180, -1));
 
-        label5.setText("CUPO MÁXIMO");
+        label7.setText("FECHA DE FINALIZACION (DD/MM/YYYY):");
+        getContentPane().add(label7, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 130, -1, -1));
+        getContentPane().add(txtFechaFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 160, 180, -1));
 
-        label6.setText("FECHA DE INICIO");
-
-        label7.setText("FECHA DE FIN");
-
-        label8.setText("HORA DE INICIO");
+        label8.setText("HORA DE INICIO (24:00):");
+        getContentPane().add(label8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 210, -1, -1));
 
         txtHoraInicio.addActionListener(this::txtHoraInicioActionPerformed);
+        getContentPane().add(txtHoraInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, 180, -1));
 
         label9.setName(""); // NOI18N
-        label9.setText("HORA DE FIN");
+        label9.setText("HORA DE FINALIZACION (24:00):");
+        getContentPane().add(label9, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 210, -1, -1));
+        getContentPane().add(txtHoraFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 240, 180, -1));
 
-        label10.setText("POBLACIÓN OBJETIVO");
+        label10.setText("POBLACIÓN OBJETIVO:");
+        getContentPane().add(label10, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 300, -1, -1));
 
-        label11.setText("ENTIDAD SOLICITANTE");
+        label11.setText("ENTIDAD SOLICITANTE:");
+        getContentPane().add(label11, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 210, -1, -1));
+        getContentPane().add(txtEntidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 240, 180, -1));
 
-        label12.setText("ID DEL INSTRUCTOR");
+        label12.setText("INSTRUCTOR DEL CURSO:");
+        getContentPane().add(label12, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, -1, -1));
 
-        txaResultado.setColumns(20);
-        txaResultado.setRows(5);
-        jScrollPane1.setViewportView(txaResultado);
+        txtAResultado.setColumns(20);
+        txtAResultado.setRows(5);
+        txtAResultado.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        txtAResultado.setEnabled(false);
+        jScrollPane1.setViewportView(txtAResultado);
+
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 300, 560, 370));
 
         cmdProgramarCurso.setText("PROGRAMAR CURSO");
-
-        cmdLimpiar.setText("LIMPIAR");
-        cmdLimpiar.addActionListener(this::cmdLimpiarActionPerformed);
+        cmdProgramarCurso.addActionListener(this::cmdProgramarCursoActionPerformed);
+        getContentPane().add(cmdProgramarCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 510, 270, 70));
 
         cmdVolver.setText("VOLVER");
         cmdVolver.setToolTipText("");
+        cmdVolver.addActionListener(this::cmdVolverActionPerformed);
+        getContentPane().add(cmdVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 600, 270, 70));
 
         label13.setText("RESULTADO");
+        getContentPane().add(label13, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 280, -1, -1));
 
-        label14.setText("PROGRAMAR CURSO");
+        label14.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
+        label14.setText("- PROGRAMAR CURSO -");
+        getContentPane().add(label14, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 0, 210, -1));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(label1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(86, 86, 86)
-                        .addComponent(jLabel1))
-                    .addComponent(txtCodigoLaboratorio, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(label4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtAreaTecnologica, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(label3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtNombreCurso, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmdProgramarCurso, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(label2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(label14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(35, 35, 35)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(label6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtFechaInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(label7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtFechaFin, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(label8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtHoraFin, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(label9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtHoraInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtCupoMaximo, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(label5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(82, 82, 82)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(txtIdInstructor, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(80, 80, 80)
-                                        .addComponent(label13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 383, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(0, 24, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(txtEntidad, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(txtPoblacionObjetivo, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(100, 100, 100))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(label12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(label11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(label10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(48, 48, 48))))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(cmdLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(33, 33, 33)
-                        .addComponent(cmdVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(label11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(label10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(label5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(label13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(40, 40, 40)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                        .addComponent(txtEntidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(txtPoblacionObjetivo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(txtCupoMaximo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(29, 29, 29)
-                                .addComponent(label14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabel1)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(label1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(label12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtIdInstructor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(30, 30, 30))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(label6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtFechaInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(label7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(label2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtFechaFin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtNombreCurso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(label8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(label3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(13, 13, 13)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtHoraInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtAreaTecnologica, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(label9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(label4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtHoraFin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtCodigoLaboratorio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cmdProgramarCurso)
-                    .addComponent(cmdLimpiar)
-                    .addComponent(cmdVolver))
-                .addContainerGap(13, Short.MAX_VALUE))
-        );
+        label15.setName(""); // NOI18N
+        label15.setText("LABORATORIO:");
+        getContentPane().add(label15, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 50, -1, -1));
+
+        cmbLaboratorioCurso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "- NO SELECCIONADO -" }));
+        cmbLaboratorioCurso.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+            public void popupMenuCanceled(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {
+                cmbLaboratorioCursoPopupMenuWillBecomeVisible(evt);
+            }
+        });
+        getContentPane().add(cmbLaboratorioCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 80, 185, -1));
+
+        cmbAreaCurso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "- NO SELECCIONADO -" }));
+        cmbAreaCurso.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+            public void popupMenuCanceled(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {
+                cmbAreaCursoPopupMenuWillBecomeVisible(evt);
+            }
+        });
+        getContentPane().add(cmbAreaCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 80, 185, -1));
+
+        label3.setName(""); // NOI18N
+        label3.setText("NOMBRE DEL CURSO:");
+        getContentPane().add(label3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, -1, -1));
+
+        cmbInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "- NO SELECCIONADO -" }));
+        cmbInstructor.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+            public void popupMenuCanceled(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {
+                cmbInstructorPopupMenuWillBecomeVisible(evt);
+            }
+        });
+        getContentPane().add(cmbInstructor, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 330, 190, -1));
+
+        cmbPoblacionObj.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "- NO SELECCIONADO -" }));
+        cmbPoblacionObj.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+            public void popupMenuCanceled(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {
+                cmbPoblacionObjPopupMenuWillBecomeVisible(evt);
+            }
+        });
+        getContentPane().add(cmbPoblacionObj, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 330, 170, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void txtCodigoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCodigoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtCodigoActionPerformed
-
-    private void cmdLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdLimpiarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmdLimpiarActionPerformed
 
     private void txtHoraInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtHoraInicioActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtHoraInicioActionPerformed
 
+    private void cmbAreaCursoPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbAreaCursoPopupMenuWillBecomeVisible
+        // TODO add your handling code here:
+        this.limpiarCombos(this.cmbAreaCurso);
+        this.limpiarCombos(this.cmbLaboratorioCurso);
+        String[] x = this.myPrincipal.getMyFabLab().listarComboArea().split("/");
+        
+        for(int i = 0; i < x.length; i++){
+            this.cmbAreaCurso.addItem(x[i]);
+        }
+           
+    }//GEN-LAST:event_cmbAreaCursoPopupMenuWillBecomeVisible
 
+    private void limpiarCombos(javax.swing.JComboBox<String> combo){
+        combo.removeAllItems();
+        combo.addItem("- NO SELECCIONADO -");
+    }
+    
+    private void cmbLaboratorioCursoPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbLaboratorioCursoPopupMenuWillBecomeVisible
+        // TODO add your handling code here:
+        this.limpiarCombos(this.cmbLaboratorioCurso);
+        String[] x = this.myPrincipal.getMyFabLab().listarComboLab().split("/");
+        
+        for(int i = 0; i < x.length; i++){
+            String areaLab = x[i].split(" - ")[1];
+            if(validarAreaLab(areaLab, this.cmbAreaCurso.getSelectedItem().toString())){
+                this.cmbLaboratorioCurso.addItem(x[i]);
+                break;
+            }
+        }
+        
+        if(this.cmbAreaCurso.getSelectedItem().toString().equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione el área del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(this.cmbLaboratorioCurso.getItemCount() < 2){
+            JOptionPane.showMessageDialog(this, "No se encuentran laboratorios disponibles", "Sistema", JOptionPane.WARNING_MESSAGE);
+            this.dispose();
+        }   
+    }//GEN-LAST:event_cmbLaboratorioCursoPopupMenuWillBecomeVisible
+
+    private boolean validarAreaLab(String areaLab, String areaCurso){
+        if(areaLab.equals(areaCurso)){
+            return true;
+        }
+        return false;
+    }
+    
+    private void cmdVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdVolverActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_cmdVolverActionPerformed
+
+    private boolean validarFechas(String fechaIni, String fechaFin){
+        
+        LocalDate fechaInicial = LocalDate.parse(fechaIni, formato);
+        LocalDate fechaFinal = LocalDate.parse(fechaFin, formato);
+        
+        if(fechaFinal.isBefore(fechaInicial)) return false;
+        
+        return true;
+    }
+    
+    private boolean validarHorario(String horIni, String horFin){
+        
+        LocalTime horarioIni = LocalTime.parse(horIni);
+        LocalTime horarioFin = LocalTime.parse(horFin);
+        
+        if(!horarioFin.isAfter(horarioIni)) return false;
+        
+        return true;
+    }
+    
+    private void cmdProgramarCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdProgramarCursoActionPerformed
+        // TODO add your handling code here:
+        
+        String nombre = this.txtNombreCurso.getText().trim(); // .trim() -> elimina los espacios en blanco sobrantes por en frente y por detras del String
+        String area = this.cmbAreaCurso.getSelectedItem().toString();
+        String labSeleccionado = this.cmbLaboratorioCurso.getSelectedItem().toString();
+        String cupoTexto = this.txtCupoMaximo.getText().trim();
+        String fechaIni = this.txtFechaInicio.getText().trim();
+        String fechaFin = this.txtFechaFin.getText().trim();
+        String horaIni = this.txtHoraInicio.getText().trim();
+        String horaFin = this.txtHoraFin.getText().trim();
+        String poblacion = this.cmbPoblacionObj.getSelectedItem().toString();
+        String entidad  = this.txtEntidad.getText().trim();
+        String instructor = this.cmbInstructor.getSelectedItem().toString();
+        
+        if(nombre.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese el nombre del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(area.equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione la área del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(labSeleccionado.equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione el laboratorio del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(fechaIni.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese la fecha de inicio del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(fechaFin.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese la fecha de finalización del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(!validarFechas(fechaIni, fechaFin)){
+            JOptionPane.showMessageDialog(this, "La fecha de finalización del curso no es válida", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(cupoTexto.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese el cupo máximo del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(horaIni.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese la hora de inicio del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(horaFin.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese la hora de finalización del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(!validarHorario(horaIni, horaFin)){
+            JOptionPane.showMessageDialog(this, "La hora de finalización del curso no es válida", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(poblacion.equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Ingrese la población objetivo del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(entidad.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese la entidad solicitante del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(instructor.equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione al instructor del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        int cupo = Integer.parseInt(cupoTexto);
+        String codLab = labSeleccionado.split(" - ")[0];
+        String idIns = instructor.split(" - ")[0];
+        
+        this.txtAResultado.setText(this.myPrincipal.getMyFabLab().crearNuevoCurso(nombre, area, codLab, cupo, fechaIni,
+                fechaFin, horaIni, horaFin, poblacion, entidad, idIns));
+        
+    }//GEN-LAST:event_cmdProgramarCursoActionPerformed
+
+    private void cmbInstructorPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbInstructorPopupMenuWillBecomeVisible
+        // TODO add your handling code here:
+        this.limpiarCombos(this.cmbInstructor);
+        String fechaIni = this.txtFechaInicio.getText().trim();
+        String fechaFin = this.txtFechaFin.getText().trim();
+        String horaIni = this.txtHoraInicio.getText().trim();
+        String horaFin = this.txtHoraFin.getText().trim();
+        
+        String vali = this.validarDatos();
+        
+        if(!vali.isEmpty()){
+            JOptionPane.showMessageDialog(this, vali, "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        String[] x = this.myPrincipal.getMyFabLab().listarInstructores(fechaIni, fechaFin, horaIni, horaFin).split("/");
+        
+        for(int i = 0; i < x.length; i++){
+            this.cmbInstructor.addItem(x[i]);
+        }
+        
+        if(this.cmbInstructor.getItemCount() < 2){
+            JOptionPane.showMessageDialog(this, "No se encuentran instructores disponibles en el horario ingresado",
+                    "Sistema", JOptionPane.WARNING_MESSAGE);
+        }    
+    }//GEN-LAST:event_cmbInstructorPopupMenuWillBecomeVisible
+
+    private void cmbPoblacionObjPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbPoblacionObjPopupMenuWillBecomeVisible
+        // TODO add your handling code here:
+        this.limpiarCombos(cmbPoblacionObj);
+        this.cmbPoblacionObj.addItem("Vulnerable");
+        this.cmbPoblacionObj.addItem("General");
+        this.cmbPoblacionObj.addItem("Empresarial");    
+    }//GEN-LAST:event_cmbPoblacionObjPopupMenuWillBecomeVisible
+
+    private String validarDatos(){
+        
+        if(this.txtFechaInicio.getText().trim().isEmpty()) return "Ingrese la fecha de inicio del curso";
+        if(this.txtFechaFin.getText().trim().isEmpty()) return "Ingrese la fecha de finalizacion del curso";
+        if(this.txtHoraInicio.getText().trim().isEmpty()) return "Ingrese la hora de inicio del curso";
+        if(this.txtHoraFin.getText().trim().isEmpty()) return "Ingrese la hora de finalizacion del curso";
+        
+        return "";
+    }
+    
+    
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton cmdLimpiar;
+    private javax.swing.JComboBox<String> cmbAreaCurso;
+    private javax.swing.JComboBox<String> cmbInstructor;
+    private javax.swing.JComboBox<String> cmbLaboratorioCurso;
+    private javax.swing.JComboBox<String> cmbPoblacionObj;
     private javax.swing.JButton cmdProgramarCurso;
     private javax.swing.JButton cmdVolver;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private java.awt.Label label1;
     private java.awt.Label label10;
     private java.awt.Label label11;
     private java.awt.Label label12;
     private java.awt.Label label13;
     private java.awt.Label label14;
+    private java.awt.Label label15;
     private java.awt.Label label2;
     private java.awt.Label label3;
-    private java.awt.Label label4;
     private java.awt.Label label5;
     private java.awt.Label label6;
     private java.awt.Label label7;
     private java.awt.Label label8;
     private java.awt.Label label9;
-    private javax.swing.JTextArea txaResultado;
-    private javax.swing.JTextField txtAreaTecnologica;
-    private javax.swing.JTextField txtCodigo;
-    private javax.swing.JTextField txtCodigoLaboratorio;
+    private javax.swing.JTextArea txtAResultado;
     private javax.swing.JTextField txtCupoMaximo;
     private javax.swing.JTextField txtEntidad;
     private javax.swing.JTextField txtFechaFin;
     private javax.swing.JTextField txtFechaInicio;
     private javax.swing.JTextField txtHoraFin;
     private javax.swing.JTextField txtHoraInicio;
-    private javax.swing.JTextField txtIdInstructor;
     private javax.swing.JTextField txtNombreCurso;
-    private javax.swing.JTextField txtPoblacionObjetivo;
     // End of variables declaration//GEN-END:variables
 }

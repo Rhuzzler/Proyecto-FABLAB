@@ -3,12 +3,13 @@ package Presentacion;
 public class FormInformes extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormInformes.class.getName());
-
+    private FormPrincipal myPrincipal;
     /**
      * Creates new form FormInformes
      */
-    public FormInformes() {
+    public FormInformes(FormPrincipal myP) {
         initComponents();
+        this.myPrincipal = myP;
     }
 
     /**

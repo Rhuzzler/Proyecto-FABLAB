@@ -14,13 +14,13 @@ public class Curso {
     private String poblacionObj; //Poblacion objetivo
     private String entidadSolicitante;
     private String estado; // programado, inscripciones abiertas, en formación, finalizado o cancelado
-    private Instructor myInstructor;
+    private Persona myInstructor;
     private Laboratorio myLaboratorio;
     private HashSet<Inscripcion> myInscripciones;
     
     public Curso(String nombre, String areaTecnologica, String codigo, Laboratorio myLaboratorio, int cupos,
             String fechaIni, String fechaFin, String horarioIni, String horarioFin, String poblacionObj,
-            String entidadSolicitante, Instructor myInstructor) {
+            String entidadSolicitante, Persona myInstructor) {
         this.nombre = nombre;
         this.areaTecnologica = areaTecnologica;
         this.codigo = codigo;
@@ -133,20 +133,12 @@ public class Curso {
         this.estado = estado;
     }
 
-    public Instructor getMyInstructor() {
+    public Persona getMyInstructor() {
         return myInstructor;
     }
 
-    public void setMyInstructor(Instructor myInstructor) {
+    public void setMyInstructor(Persona myInstructor) {
         this.myInstructor = myInstructor;
-    }
-
-    public HashSet<Inscripcion> getMyInscripciones() {
-        return myInscripciones;
-    }
-
-    public void setMyInscripciones(HashSet<Inscripcion> myInscripciones) {
-        this.myInscripciones = myInscripciones;
     }
 
     // metodos

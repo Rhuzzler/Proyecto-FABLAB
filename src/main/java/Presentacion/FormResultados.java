@@ -3,12 +3,13 @@ package Presentacion;
 public class FormResultados extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormResultados.class.getName());
-
+    private FormPrincipal myPrincipal;
     /**
      * Creates new form FormResultados
      */
-    public FormResultados() {
+    public FormResultados(FormPrincipal myP) {
         initComponents();
+        this.myPrincipal = myP;
     }
 
     /**

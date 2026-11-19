@@ -3,12 +3,13 @@ package Presentacion;
 public class FormInscripciones extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormInscripciones.class.getName());
-
+    private FormPrincipal myPrincipal;
     /**
      * Creates new form FormInscripciones
      */
-    public FormInscripciones() {
+    public FormInscripciones(FormPrincipal myP) {
         initComponents();
+        this.myPrincipal = myP;
     }
 
     /**

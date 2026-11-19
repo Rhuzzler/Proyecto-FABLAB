@@ -3,12 +3,13 @@ package Presentacion;
 public class FormIniciarCerrar extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormIniciarCerrar.class.getName());
-
+    private FormPrincipal myPrincipal;
     /**
      * Creates new form FormIniciarCerrar
      */
-    public FormIniciarCerrar() {
+    public FormIniciarCerrar(FormPrincipal myP) {
         initComponents();
+        this.myPrincipal = myP;
     }
 
     /**

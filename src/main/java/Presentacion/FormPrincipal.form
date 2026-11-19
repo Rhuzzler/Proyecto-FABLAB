@@ -80,36 +80,57 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="INVENTARIO"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdInventarioActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="cmdProgramarCurso">
       <Properties>
         <Property name="text" type="java.lang.String" value="PROGRAMAR CURSO"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdProgramarCursoActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="cmdInscripciones">
       <Properties>
         <Property name="text" type="java.lang.String" value="INSCRIPCIONES"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdInscripcionesActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="cmdIniciarCerrarCurso">
       <Properties>
         <Property name="text" type="java.lang.String" value="INICIAR / CERRAR CURSO"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdIniciarCerrarCursoActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="cmdResultadosCertificacion">
       <Properties>
         <Property name="text" type="java.lang.String" value="RESULTADOS Y CERTIFICACI&#xd3;N"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdResultadosCertificacionActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="cmdInformes">
       <Properties>
         <Property name="text" type="java.lang.String" value="INFORMES"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdInformesActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="cmdSalir">
       <Properties>
         <Property name="text" type="java.lang.String" value="SALIR"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdSalirActionPerformed"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>

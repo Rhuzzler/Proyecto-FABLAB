@@ -6,15 +6,25 @@ public class Persona{
     private String nombre;
     private String correo;
     private String telefono;
+    private String rol; //Participante o Instructor
 
-    public Persona(String identificacion, String nombre, String correo, String telefono) {
+    public Persona(String identificacion, String nombre, String correo, String telefono, String rolPersona) {
         this.identificacion = identificacion;
         this.nombre = nombre;
         this.correo = correo;
         this.telefono = telefono;
+        this.rol = rolPersona;
     }
 
     public Persona() {
+    }
+
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
     }
 
     public String getIdentificacion() {
