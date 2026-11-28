@@ -1,4 +1,5 @@
 package Presentacion;
+import javax.swing.JOptionPane;
 
 public class FormInscripciones extends javax.swing.JFrame {
     
@@ -29,163 +30,160 @@ public class FormInscripciones extends javax.swing.JFrame {
         txtCorreo = new javax.swing.JTextField();
         label4 = new java.awt.Label();
         txtTelefono = new javax.swing.JTextField();
-        label5 = new java.awt.Label();
-        txtVinculacion = new javax.swing.JTextField();
-        label6 = new java.awt.Label();
-        txtEntidadProcedencia = new javax.swing.JTextField();
         label7 = new java.awt.Label();
-        txtPoblacion = new javax.swing.JTextField();
         cmdRegistrarPersona = new javax.swing.JButton();
-        label8 = new java.awt.Label();
-        txtIdPersona = new javax.swing.JTextField();
-        label9 = new java.awt.Label();
-        txtCodCurso = new javax.swing.JTextField();
         cmdInscribir = new javax.swing.JButton();
         cmdVolver = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txaResultado = new javax.swing.JTextArea();
         label10 = new java.awt.Label();
+        jLabel1 = new javax.swing.JLabel();
+        cmbCurso = new javax.swing.JComboBox<>();
+        cmbTipoPob = new javax.swing.JComboBox<>();
+        cmdVerificarDatosIni = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        cmbTipoComu = new javax.swing.JComboBox<>();
+        cmdVerificarComunidad = new javax.swing.JButton();
+        jLabel3 = new javax.swing.JLabel();
+        txtNombreEntidad = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        cmbTipoEntidad = new javax.swing.JComboBox<>();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtAResultados = new javax.swing.JTextArea();
+        jLabel5 = new javax.swing.JLabel();
+        txtFechaIns = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        label1.setText("IDENTIFICACION");
+        label1.setText("IDENTIFICACION:");
+        getContentPane().add(label1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, -1, -1));
+        getContentPane().add(txtId, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 160, -1));
 
-        label2.setText("NOMBRE");
+        label2.setText("NOMBRE Y APELLIDO:");
+        getContentPane().add(label2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 130, -1));
 
-        label3.setText("CORREO");
+        txtNombre.setEnabled(false);
+        getContentPane().add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 160, -1));
 
-        label4.setText("TELEFONO");
+        label3.setText("CORREO:");
+        getContentPane().add(label3, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 130, -1, -1));
 
+        txtCorreo.setEnabled(false);
+        getContentPane().add(txtCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 160, 230, -1));
+
+        label4.setText("TELEFONO:");
+        getContentPane().add(label4, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 130, -1, -1));
+
+        txtTelefono.setEnabled(false);
         txtTelefono.addActionListener(this::txtTelefonoActionPerformed);
+        getContentPane().add(txtTelefono, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 160, 200, -1));
 
-        label5.setText("VINCULACION");
-
-        label6.setText("ENTIDAD DE PROCEDENCIA");
-
-        label7.setText("POBLACION");
+        label7.setText("TIPO DE POBLACION:");
+        getContentPane().add(label7, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 40, -1, -1));
 
         cmdRegistrarPersona.setText("REGISTRAR PERSONA");
-
-        label8.setText("IDENTIFICACION DE LA PERSONA");
-
-        label9.setText("CODIGO DEL CURSO");
+        cmdRegistrarPersona.addActionListener(this::cmdRegistrarPersonaActionPerformed);
+        getContentPane().add(cmdRegistrarPersona, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 430, 240, 60));
 
         cmdInscribir.setText("INSCRIBIR");
+        cmdInscribir.addActionListener(this::cmdInscribirActionPerformed);
+        getContentPane().add(cmdInscribir, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 520, 240, 60));
 
         cmdVolver.setText("VOLVER");
+        cmdVolver.addActionListener(this::cmdVolverActionPerformed);
+        getContentPane().add(cmdVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 610, 240, 60));
 
-        txaResultado.setColumns(20);
-        txaResultado.setRows(5);
-        jScrollPane1.setViewportView(txaResultado);
+        label10.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
+        label10.setText("- INSCRIPCIONES -");
+        getContentPane().add(label10, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 0, -1, -1));
 
-        label10.setText("INSCRIPCIONES");
+        jLabel1.setText("CURSO:");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 40, -1, -1));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(cmdRegistrarPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(39, 39, 39)
-                        .addComponent(cmdInscribir, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(50, 50, 50)
-                        .addComponent(cmdVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(label1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(label2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(label3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(label10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(42, 42, 42)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(label6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                        .addComponent(label7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(txtEntidadProcedencia, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(txtPoblacion, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(txtVinculacion, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(label5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(label4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(99, 99, 99)
-                                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(163, 163, 163)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(txtCodCurso, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(label9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(txtIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(label8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))))))
-                .addContainerGap(52, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(label8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtIdPersona, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(label9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtCodCurso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(24, 24, 24)
-                                .addComponent(label10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(label4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(label1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(label5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(txtVinculacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(15, 15, 15)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(label6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(txtEntidadProcedencia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(label7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(txtCorreo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addComponent(label3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(label2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(txtPoblacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(149, 149, 149)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cmdRegistrarPersona)
-                    .addComponent(cmdInscribir)
-                    .addComponent(cmdVolver))
-                .addContainerGap(25, Short.MAX_VALUE))
-        );
+        cmbCurso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "- NO SELECCIONADO -" }));
+        cmbCurso.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+            public void popupMenuCanceled(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent evt) {
+                cmbCursoPopupMenuWillBecomeInvisible(evt);
+            }
+            public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {
+                cmbCursoPopupMenuWillBecomeVisible(evt);
+            }
+        });
+        getContentPane().add(cmbCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 70, 200, -1));
+
+        cmbTipoPob.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "- NO SELECCIONADO -" }));
+        cmbTipoPob.setEnabled(false);
+        cmbTipoPob.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+            public void popupMenuCanceled(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {
+                cmbTipoPobPopupMenuWillBecomeVisible(evt);
+            }
+        });
+        getContentPane().add(cmbTipoPob, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 70, 230, -1));
+
+        cmdVerificarDatosIni.setText("VERIFICAR");
+        cmdVerificarDatosIni.addActionListener(this::cmdVerificarDatosIniActionPerformed);
+        getContentPane().add(cmdVerificarDatosIni, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 70, -1, -1));
+
+        jLabel2.setText("TIPO DE COMUNIDAD:");
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 230, 140, -1));
+
+        cmbTipoComu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "- NO SELECCIONADO -" }));
+        cmbTipoComu.setEnabled(false);
+        cmbTipoComu.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+            public void popupMenuCanceled(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {
+                cmbTipoComuPopupMenuWillBecomeVisible(evt);
+            }
+        });
+        getContentPane().add(cmbTipoComu, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, -1, -1));
+
+        cmdVerificarComunidad.setText("VERIFICAR");
+        cmdVerificarComunidad.setEnabled(false);
+        cmdVerificarComunidad.addActionListener(this::cmdVerificarComunidadActionPerformed);
+        getContentPane().add(cmdVerificarComunidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 260, 90, -1));
+
+        jLabel3.setText("NOMBRE DE LA ENTIDAD:");
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 230, -1, -1));
+
+        txtNombreEntidad.setEnabled(false);
+        getContentPane().add(txtNombreEntidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 260, 200, -1));
+
+        jLabel4.setText("TIPO DE ENTIDAD:");
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 230, -1, -1));
+
+        cmbTipoEntidad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "- NO SELECCIONADO -" }));
+        cmbTipoEntidad.setEnabled(false);
+        cmbTipoEntidad.addPopupMenuListener(new javax.swing.event.PopupMenuListener() {
+            public void popupMenuCanceled(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent evt) {
+            }
+            public void popupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {
+                cmbTipoEntidadPopupMenuWillBecomeVisible(evt);
+            }
+        });
+        getContentPane().add(cmbTipoEntidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 260, 230, -1));
+
+        txtAResultados.setColumns(20);
+        txtAResultados.setRows(5);
+        txtAResultados.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        txtAResultados.setEnabled(false);
+        txtAResultados.setSelectedTextColor(new java.awt.Color(0, 0, 0));
+        jScrollPane2.setViewportView(txtAResultados);
+
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 330, 610, 330));
+
+        jLabel5.setText("FECHA DE INSCRIPCION (dd/mm/yyyy) :");
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, -1, -1));
+        getContentPane().add(txtFechaIns, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, 160, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -194,30 +192,342 @@ public class FormInscripciones extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtTelefonoActionPerformed
 
+    private void limpiarCombos(){
+        this.cmbCurso.removeAllItems();
+        this.cmbCurso.addItem("- NO SELECCIONADO -");
+        this.cmbTipoPob.removeAllItems();
+        this.cmbTipoPob.addItem("- NO SELECCIONADO -");
+        this.cmbTipoComu.removeAllItems();
+        this.cmbTipoComu.addItem("- NO SELECCIONADO -");
+        this.cmbTipoEntidad.removeAllItems();
+        this.cmbTipoEntidad.addItem("- NO SELECCIONADO -");
+    }
+    
+    
+    private void cmbCursoPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbCursoPopupMenuWillBecomeVisible
+        // TODO add your handling code here:
+        this.limpiarCombos();
+        
+        String cursos = this.myPrincipal.getMyFabLab().listarCursosDisp();
+        
+        if(cursos.isEmpty()){
+            JOptionPane.showMessageDialog(this, "No se encuentran cursos disponibles", "Sistema", JOptionPane.WARNING_MESSAGE);
+            this.dispose();
+            return;
+        }
+        
+        String[] x = cursos.split("/");
+        
+        for(String curso : x){
+            this.cmbCurso.addItem(curso);
+        }
+        
+    }//GEN-LAST:event_cmbCursoPopupMenuWillBecomeVisible
+
+    private void cmbCursoPopupMenuWillBecomeInvisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbCursoPopupMenuWillBecomeInvisible
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbCursoPopupMenuWillBecomeInvisible
+
+    private boolean validarDatosIni(){
+        if(this.txtId.getText().isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese su identificacion", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return true;
+        }
+        
+        if(this.cmbCurso.getSelectedItem().toString().equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione un curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return true;
+        }
+        
+        return false;
+    }
+    
+    private void cmdVerificarDatosIniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdVerificarDatosIniActionPerformed
+        // TODO add your handling code here:
+        String CodC = this.cmbCurso.getSelectedItem().toString().split(" - ")[0];
+        String id = this.txtId.getText();
+        
+        if(this.validarDatosIni()) return;
+        this.limpiarDatos();
+        
+        String parametros = this.myPrincipal.getMyFabLab().verificarParametrosInicialesIns(id, CodC);
+        
+        if(!parametros.isEmpty()){
+            JOptionPane.showMessageDialog(this, parametros, "Sistema", JOptionPane.WARNING_MESSAGE);
+            this.dispose();
+        }
+        
+        //Completar datos para participantes ya existentes en el sistema
+        
+        String datosP = this.myPrincipal.getMyFabLab().completarPersonaYaRegistrada(id);
+        
+        if(!datosP.isEmpty()){
+            this.completarParticipanteYaRegistrado(datosP);
+            this.cmbTipoComu.setEnabled(true);
+            this.cmbTipoPob.setEnabled(true);
+            this.cmbTipoEntidad.setEnabled(true);
+            return;
+        }
+        
+        this.activarDatosNuevoP();    
+    }//GEN-LAST:event_cmdVerificarDatosIniActionPerformed
+
+    private void completarParticipanteYaRegistrado(String datosP){
+        String[] x = datosP.split("/");
+        
+        String nombre = x[0];
+        //String id = x[1];
+        String correo = x[2];
+        String telf = x[3];
+        //String rol = x[4];
+        String tipoPoblacion = x[5];
+        String tipoComunidad = x[6];
+        String nomEntidad = x[7];
+        //String tipoEmpresa = x[8];
+        
+        String CodC = this.cmbCurso.getSelectedItem().toString().split(" - ")[0];
+        String pobObj = this.myPrincipal.getMyFabLab().obtenerPoblacionObj(CodC);
+        
+        this.txtNombre.setText(nombre);
+        this.txtCorreo.setText(correo);
+        this.txtTelefono.setText(telf);
+        
+        if(tipoComunidad.equals("Externo")){
+            this.txtNombreEntidad.setText(nomEntidad);
+        }
+        
+    }
+    
+    private void limpiarDatos(){
+        this.cmbTipoPob.removeAllItems();
+        this.cmbTipoPob.addItem("- NO SELECCIONADO -");
+        this.txtNombre.setText("");
+        this.txtCorreo.setText("");
+        this.txtTelefono.setText("");
+        this.cmbTipoComu.removeAllItems();
+        this.cmbTipoComu.addItem("- NO SELECCIONADO -");
+        this.txtNombreEntidad.setText("");
+        this.cmbTipoEntidad.removeAllItems();
+        this.cmbTipoEntidad.addItem("- NO SELECCIONADO -");
+    }
+    
+    
+    private void cmbTipoPobPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbTipoPobPopupMenuWillBecomeVisible
+        // TODO add your handling code here:
+        this.cmbTipoPob.removeAllItems();
+        this.cmbTipoPob.addItem("- NO SELECCIONADO -");
+        
+        if(this.validarDatosIni()) return;
+        
+        String CodC = this.cmbCurso.getSelectedItem().toString().split(" - ")[0];
+        this.cmbTipoPob.addItem(this.myPrincipal.getMyFabLab().obtenerPoblacionObj(CodC));
+    }//GEN-LAST:event_cmbTipoPobPopupMenuWillBecomeVisible
+
+    private void cmbTipoComuPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbTipoComuPopupMenuWillBecomeVisible
+        // TODO add your handling code here:
+        this.cmbTipoComu.removeAllItems();
+        this.cmbTipoComu.addItem("- NO SELECCIONADO -");
+        this.cmbTipoEntidad.removeAllItems();
+        this.cmbTipoEntidad.addItem("- NO SELECCIONADO -");
+        if(this.validarDatosIni()) return;
+        String id = this.txtId.getText();
+        
+        String datosP = this.myPrincipal.getMyFabLab().completarPersonaYaRegistrada(id);
+        
+        if(!datosP.isEmpty()){
+            String[] x = datosP.split("/");
+            String tipoComunidad = x[6];
+            
+            this.cmbTipoComu.addItem(tipoComunidad);
+            return;
+        }
+        
+        
+        this.cmbTipoComu.addItem("Estudiante ufps");
+        this.cmbTipoComu.addItem("Docente ufps");
+        this.cmbTipoComu.addItem("Externo");    
+    }//GEN-LAST:event_cmbTipoComuPopupMenuWillBecomeVisible
+
+    private void cmdVerificarComunidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdVerificarComunidadActionPerformed
+        // TODO add your handling code here:
+        String comunidad = this.cmbTipoComu.getSelectedItem().toString();
+        if(this.validarDatosIni()) return;
+        String id = this.txtId.getText();
+        
+        String datosP = this.myPrincipal.getMyFabLab().completarPersonaYaRegistrada(id);
+        
+        if(!datosP.isEmpty()){
+            return;
+        }
+        
+        if(this.cmbTipoComu.getSelectedItem().toString().equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione el tipo de comunidad", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(comunidad.equals("Externo")){
+            this.txtNombreEntidad.setEnabled(true);
+            this.cmbTipoEntidad.setEnabled(true);
+            return;
+        }
+    }//GEN-LAST:event_cmdVerificarComunidadActionPerformed
+
+    private void cmbTipoEntidadPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbTipoEntidadPopupMenuWillBecomeVisible
+        // TODO add your handling code here:
+        this.cmbTipoEntidad.removeAllItems();
+        this.cmbTipoEntidad.addItem("- NO SELECCIONADO -");
+        if(this.validarDatosIni()) return;
+        String id = this.txtId.getText();
+        
+        String datosP = this.myPrincipal.getMyFabLab().completarPersonaYaRegistrada(id);
+        
+        if(!datosP.isEmpty()){
+            String[] x = datosP.split("/");
+            String tipoEmpresa = x[8];
+            
+            this.cmbTipoEntidad.addItem(tipoEmpresa);
+            return;
+        }
+        
+        if(this.cmbTipoComu.getSelectedItem().toString().equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione el tipo de comunidad", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        else if(!this.cmbTipoComu.getSelectedItem().toString().equals("Externo")){
+            JOptionPane.showMessageDialog(this, "El tipo de comunidad debe ser externo", "Sistema", JOptionPane.WARNING_MESSAGE);
+            this.txtNombreEntidad.setEnabled(false);
+            this.cmbTipoEntidad.setEnabled(false);
+            return;
+        }
+        
+        this.cmbTipoEntidad.addItem("Publica");
+        this.cmbTipoEntidad.addItem("Privada");
+    }//GEN-LAST:event_cmbTipoEntidadPopupMenuWillBecomeVisible
+
+    private void cmdRegistrarPersonaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdRegistrarPersonaActionPerformed
+        // TODO add your handling code here:
+        String id = this.txtId.getText();
+        String tipoPob = this.cmbTipoPob.getSelectedItem().toString();
+        String nombre = this.txtNombre.getText();
+        String telefono = this.txtTelefono.getText();
+        String correo = this.txtCorreo.getText();
+        String tipoComu = this.cmbTipoComu.getSelectedItem().toString();
+        String nomEntidad = this.txtNombreEntidad.getText();
+        String tipoEntidad = this.cmbTipoEntidad.getSelectedItem().toString();
+        String datosP = this.myPrincipal.getMyFabLab().completarPersonaYaRegistrada(id);
+        
+        if(this.validarDatosIni()) return;
+        
+        if(!datosP.isEmpty()){
+            JOptionPane.showMessageDialog(this, "La identificacion del usuario ya se encuentra registrada en el sistema", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(tipoPob.equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione el tipo de poblacion", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(nombre.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese su nombre", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(telefono.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese su numero de telefono", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(correo.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese su correo", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(tipoComu.equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione el tipo de comunidad", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(nomEntidad.isEmpty() && tipoComu.equals("Externo")){
+            JOptionPane.showMessageDialog(this, "Ingrese el nombre de la entidad", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if(tipoComu.equals("Externo") && tipoEntidad.equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione el tipo de entidad", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        boolean tipoEmpresa = false;
+        if(tipoEntidad.equals("Publica")) tipoEmpresa = true;
+        
+        JOptionPane.showMessageDialog(this, this.myPrincipal.getMyFabLab().registrarPersona(nombre, id,
+                correo, telefono, "Participante", tipoPob, tipoComu, nomEntidad, tipoEmpresa), "Sistema", JOptionPane.WARNING_MESSAGE); 
+        
+    }//GEN-LAST:event_cmdRegistrarPersonaActionPerformed
+    
+    private void cmdInscribirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdInscribirActionPerformed
+        // TODO add your handling code here:
+        if(this.validarDatosIni()) return;
+        
+        String id = this.txtId.getText();
+        String CodC = this.cmbCurso.getSelectedItem().toString().split(" - ")[0];
+        
+        if(this.txtFechaIns.getText().isEmpty()){
+            JOptionPane.showMessageDialog(this, "Ingrese la fecha de inscripcion", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        String fechaIns = this.txtFechaIns.getText();
+        
+        this.txtAResultados.setText(this.myPrincipal.getMyFabLab().inscribirParticipante(id, CodC, fechaIns));    
+    }//GEN-LAST:event_cmdInscribirActionPerformed
+
+    private void cmdVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdVolverActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_cmdVolverActionPerformed
+    
+    private void activarDatosNuevoP(){
+        this.cmbTipoPob.setEnabled(true);
+        this.txtNombre.setEnabled(true);
+        this.txtTelefono.setEnabled(true);
+        this.txtCorreo.setEnabled(true);
+        this.cmbTipoComu.setEnabled(true);
+        this.cmdVerificarComunidad.setEnabled(true);
+    }
+    
+    
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> cmbCurso;
+    private javax.swing.JComboBox<String> cmbTipoComu;
+    private javax.swing.JComboBox<String> cmbTipoEntidad;
+    private javax.swing.JComboBox<String> cmbTipoPob;
     private javax.swing.JButton cmdInscribir;
     private javax.swing.JButton cmdRegistrarPersona;
+    private javax.swing.JButton cmdVerificarComunidad;
+    private javax.swing.JButton cmdVerificarDatosIni;
     private javax.swing.JButton cmdVolver;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JScrollPane jScrollPane2;
     private java.awt.Label label1;
     private java.awt.Label label10;
     private java.awt.Label label2;
     private java.awt.Label label3;
     private java.awt.Label label4;
-    private java.awt.Label label5;
-    private java.awt.Label label6;
     private java.awt.Label label7;
-    private java.awt.Label label8;
-    private java.awt.Label label9;
-    private javax.swing.JTextArea txaResultado;
-    private javax.swing.JTextField txtCodCurso;
+    private javax.swing.JTextArea txtAResultados;
     private javax.swing.JTextField txtCorreo;
-    private javax.swing.JTextField txtEntidadProcedencia;
+    private javax.swing.JTextField txtFechaIns;
     private javax.swing.JTextField txtId;
-    private javax.swing.JTextField txtIdPersona;
     private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtPoblacion;
+    private javax.swing.JTextField txtNombreEntidad;
     private javax.swing.JTextField txtTelefono;
-    private javax.swing.JTextField txtVinculacion;
     // End of variables declaration//GEN-END:variables
 }

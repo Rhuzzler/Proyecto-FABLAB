@@ -205,7 +205,20 @@ public class FormProgramarCurso extends javax.swing.JFrame {
     private void cmbLaboratorioCursoPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbLaboratorioCursoPopupMenuWillBecomeVisible
         // TODO add your handling code here:
         this.limpiarCombos(this.cmbLaboratorioCurso);
-        String[] x = this.myPrincipal.getMyFabLab().listarComboLab().split("/");
+        
+        if(this.cmbAreaCurso.getSelectedItem().toString().equals("- NO SELECCIONADO -")){
+            JOptionPane.showMessageDialog(this, "Seleccione el área del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        String laboratorios = this.myPrincipal.getMyFabLab().listarComboLab();
+        
+        if(laboratorios.isEmpty()){
+            JOptionPane.showMessageDialog(this, "No se encuentran laboratorios disponibles", "Sistema", JOptionPane.WARNING_MESSAGE);
+            this.dispose();
+        }
+        
+        String[] x = laboratorios.split("/");
         
         for(int i = 0; i < x.length; i++){
             String areaLab = x[i].split(" - ")[1];
@@ -214,16 +227,7 @@ public class FormProgramarCurso extends javax.swing.JFrame {
                 break;
             }
         }
-        
-        if(this.cmbAreaCurso.getSelectedItem().toString().equals("- NO SELECCIONADO -")){
-            JOptionPane.showMessageDialog(this, "Seleccione el área del curso", "Sistema", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        
-        if(this.cmbLaboratorioCurso.getItemCount() < 2){
-            JOptionPane.showMessageDialog(this, "No se encuentran laboratorios disponibles", "Sistema", JOptionPane.WARNING_MESSAGE);
-            this.dispose();
-        }   
+               
     }//GEN-LAST:event_cmbLaboratorioCursoPopupMenuWillBecomeVisible
 
     private boolean validarAreaLab(String areaLab, String areaCurso){
@@ -362,16 +366,20 @@ public class FormProgramarCurso extends javax.swing.JFrame {
             return;
         }
         
-        String[] x = this.myPrincipal.getMyFabLab().listarInstructores(fechaIni, fechaFin, horaIni, horaFin).split("/");
+        String instructores = this.myPrincipal.getMyFabLab().listarInstructores(fechaIni, fechaFin, horaIni, horaFin);
+        
+        if(instructores.isEmpty()){
+            JOptionPane.showMessageDialog(this, "No se encuentran instructores disponibles en el horario ingresado",
+                    "Sistema", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        String[] x = instructores.split("/");
         
         for(int i = 0; i < x.length; i++){
             this.cmbInstructor.addItem(x[i]);
         }
-        
-        if(this.cmbInstructor.getItemCount() < 2){
-            JOptionPane.showMessageDialog(this, "No se encuentran instructores disponibles en el horario ingresado",
-                    "Sistema", JOptionPane.WARNING_MESSAGE);
-        }    
+            
     }//GEN-LAST:event_cmbInstructorPopupMenuWillBecomeVisible
 
     private void cmbPoblacionObjPopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbPoblacionObjPopupMenuWillBecomeVisible

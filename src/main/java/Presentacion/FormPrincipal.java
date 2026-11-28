@@ -27,90 +27,86 @@ public class FormPrincipal extends javax.swing.JFrame {
     private void initComponents() {
 
         label1 = new java.awt.Label();
-        cmdInventario = new javax.swing.JButton();
         cmdProgramarCurso = new javax.swing.JButton();
         cmdInscripciones = new javax.swing.JButton();
-        cmdIniciarCerrarCurso = new javax.swing.JButton();
+        cmdIniciarCurso = new javax.swing.JButton();
         cmdResultadosCertificacion = new javax.swing.JButton();
-        cmdInformes = new javax.swing.JButton();
+        cmdConsultasInformes = new javax.swing.JButton();
         cmdSalir = new javax.swing.JButton();
+        cmdSustentacion1 = new javax.swing.JButton();
+        cmdSustentacion2 = new javax.swing.JButton();
+        cmdCerrarCurso = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        label1.setFont(new java.awt.Font("Dialog", 0, 18)); // NOI18N
         label1.setText("FABLAB UFPS");
-
-        cmdInventario.setText("INVENTARIO");
-        cmdInventario.addActionListener(this::cmdInventarioActionPerformed);
+        getContentPane().add(label1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 0, -1, -1));
 
         cmdProgramarCurso.setText("PROGRAMAR CURSO");
         cmdProgramarCurso.addActionListener(this::cmdProgramarCursoActionPerformed);
+        getContentPane().add(cmdProgramarCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 110, 220, 40));
 
         cmdInscripciones.setText("INSCRIPCIONES");
         cmdInscripciones.addActionListener(this::cmdInscripcionesActionPerformed);
+        getContentPane().add(cmdInscripciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, 220, 40));
 
-        cmdIniciarCerrarCurso.setText("INICIAR / CERRAR CURSO");
-        cmdIniciarCerrarCurso.addActionListener(this::cmdIniciarCerrarCursoActionPerformed);
+        cmdIniciarCurso.setText("INICIAR CURSO");
+        cmdIniciarCurso.addActionListener(this::cmdIniciarCursoActionPerformed);
+        getContentPane().add(cmdIniciarCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 210, 220, 40));
 
         cmdResultadosCertificacion.setText("RESULTADOS Y CERTIFICACIÓN");
         cmdResultadosCertificacion.addActionListener(this::cmdResultadosCertificacionActionPerformed);
+        getContentPane().add(cmdResultadosCertificacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, 220, 40));
 
-        cmdInformes.setText("INFORMES");
-        cmdInformes.addActionListener(this::cmdInformesActionPerformed);
+        cmdConsultasInformes.setText("CONSULTAS E INFORMES");
+        cmdConsultasInformes.addActionListener(this::cmdConsultasInformesActionPerformed);
+        getContentPane().add(cmdConsultasInformes, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, 220, 40));
 
         cmdSalir.setText("SALIR");
         cmdSalir.addActionListener(this::cmdSalirActionPerformed);
+        getContentPane().add(cmdSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, 220, 40));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(58, 58, 58)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(label1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(cmdInventario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmdResultadosCertificacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmdProgramarCurso, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmdInscripciones, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmdIniciarCerrarCurso, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmdInformes, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmdSalir, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(0, 386, Short.MAX_VALUE))))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(label1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(22, 22, 22)
-                .addComponent(cmdInventario)
-                .addGap(7, 7, 7)
-                .addComponent(cmdProgramarCurso)
-                .addGap(7, 7, 7)
-                .addComponent(cmdInscripciones)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmdIniciarCerrarCurso)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmdResultadosCertificacion)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmdInformes)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cmdSalir)
-                .addContainerGap(123, Short.MAX_VALUE))
-        );
+        cmdSustentacion1.setText("Formulario de Sustentación 1");
+        cmdSustentacion1.addActionListener(this::cmdSustentacion1ActionPerformed);
+        getContentPane().add(cmdSustentacion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 60, 199, 31));
+
+        cmdSustentacion2.setText("SUSTENTACION AVANCE DOS");
+        cmdSustentacion2.addActionListener(this::cmdSustentacion2ActionPerformed);
+        getContentPane().add(cmdSustentacion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 110, 199, 31));
+
+        cmdCerrarCurso.setText("CERRAR CURSO");
+        cmdCerrarCurso.addActionListener(this::cmdCerrarCursoActionPerformed);
+        getContentPane().add(cmdCerrarCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, 220, 40));
+
+        jLabel1.setText("- RF1 y RF7 -");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 70, -1, -1));
+
+        jLabel2.setText("- RF2 -");
+        jLabel2.setToolTipText("");
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 120, -1, -1));
+
+        jLabel3.setText("- RF3 -");
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 170, -1, -1));
+
+        jLabel4.setText("- RF4 -");
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 220, -1, -1));
+
+        jLabel5.setText("- RF5 -");
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 270, -1, -1));
+
+        jLabel6.setText("- RF6 -");
+        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 320, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void cmdInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdInventarioActionPerformed
-        // TODO add your handling code here:
-        FormInventario myInventario = new FormInventario(this);
-        myInventario.setVisible(true);
-    }//GEN-LAST:event_cmdInventarioActionPerformed
 
     private void cmdProgramarCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdProgramarCursoActionPerformed
         // TODO add your handling code here:
@@ -124,11 +120,11 @@ public class FormPrincipal extends javax.swing.JFrame {
         myInscripciones.setVisible(true);
     }//GEN-LAST:event_cmdInscripcionesActionPerformed
 
-    private void cmdIniciarCerrarCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdIniciarCerrarCursoActionPerformed
+    private void cmdIniciarCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdIniciarCursoActionPerformed
         // TODO add your handling code here:
-        FormIniciarCerrar myIniciarCerrar = new FormIniciarCerrar(this);
-        myIniciarCerrar.setVisible(true);
-    }//GEN-LAST:event_cmdIniciarCerrarCursoActionPerformed
+        FormIniciarCurso myIniciarCurso = new FormIniciarCurso(this);
+        myIniciarCurso.setVisible(true);
+    }//GEN-LAST:event_cmdIniciarCursoActionPerformed
 
     private void cmdResultadosCertificacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdResultadosCertificacionActionPerformed
         // TODO add your handling code here:
@@ -136,16 +132,34 @@ public class FormPrincipal extends javax.swing.JFrame {
         myResultados.setVisible(true);
     }//GEN-LAST:event_cmdResultadosCertificacionActionPerformed
 
-    private void cmdInformesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdInformesActionPerformed
+    private void cmdConsultasInformesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdConsultasInformesActionPerformed
         // TODO add your handling code here:
-        FormInformes myInformes = new FormInformes(this);
-         myInformes.setVisible(true);
-    }//GEN-LAST:event_cmdInformesActionPerformed
+        FormConsultasInformes myInformes = new FormConsultasInformes(this);
+        myInformes.setVisible(true);
+    }//GEN-LAST:event_cmdConsultasInformesActionPerformed
 
     private void cmdSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdSalirActionPerformed
         // TODO add your handling code here:
-        this.dispose();
+        System.exit(0);
     }//GEN-LAST:event_cmdSalirActionPerformed
+
+    private void cmdSustentacion1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdSustentacion1ActionPerformed
+        // TODO add your handling code here:
+        FormSustentacion1 mySustentacion1 = new FormSustentacion1(this);
+        mySustentacion1.setVisible(true);
+    }//GEN-LAST:event_cmdSustentacion1ActionPerformed
+
+    private void cmdSustentacion2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdSustentacion2ActionPerformed
+        // TODO add your handling code here:
+        FormSustentacion2 mySustentacion2 = new FormSustentacion2(this);
+        mySustentacion2.setVisible(true);
+    }//GEN-LAST:event_cmdSustentacion2ActionPerformed
+
+    private void cmdCerrarCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdCerrarCursoActionPerformed
+        // TODO add your handling code here:
+        FormCerrarCurso myCerrarCurso = new FormCerrarCurso(this);
+        myCerrarCurso.setVisible(true);
+    }//GEN-LAST:event_cmdCerrarCursoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -173,13 +187,21 @@ public class FormPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton cmdInformes;
-    private javax.swing.JButton cmdIniciarCerrarCurso;
+    private javax.swing.JButton cmdCerrarCurso;
+    private javax.swing.JButton cmdConsultasInformes;
+    private javax.swing.JButton cmdIniciarCurso;
     private javax.swing.JButton cmdInscripciones;
-    private javax.swing.JButton cmdInventario;
     private javax.swing.JButton cmdProgramarCurso;
     private javax.swing.JButton cmdResultadosCertificacion;
     private javax.swing.JButton cmdSalir;
+    private javax.swing.JButton cmdSustentacion1;
+    private javax.swing.JButton cmdSustentacion2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private java.awt.Label label1;
     // End of variables declaration//GEN-END:variables
 }

@@ -4,20 +4,25 @@ public class Participante extends Persona{
     
     private String nomEntidad; //nombre de la organización (si aplica)
     private String tipoPob; //vulnerable, general o empresarial
-    private String tipComunidad; // Estudiante ufps, docente ufps, externo
+    private String tipComunidad; // Estudiante ufps, docente ufps, externo (Vinculacion)
     private boolean empresaPublica; // True si es publica, false si es privada
     
     
-    public Participante(String nomEntidad, String tipoPob, String tipComunidad, String identificacion, String nombre,
-            String correo, String telefono, boolean tipoEmpresa, String rol) {
+    public Participante(String nombre, String identificacion, String correo, String telefono, String rol,
+            String tipoPob, String tipoComu, String nomEntidad, boolean tipoEmpresa) {
         super(identificacion, nombre, correo, telefono, rol);
         this.nomEntidad = nomEntidad;
         this.tipoPob = tipoPob;
-        this.tipComunidad = tipComunidad;
+        this.tipComunidad = tipoComu;
         this.empresaPublica = tipoEmpresa;
     }
 
-    public Participante() {
+    public Participante(String nombre, String id, String correo, String telefono, String rol, String tipoPoblacion, String tipoComunidad) {
+        super(id, nombre, correo, telefono, rol);
+        this.tipoPob = tipoPoblacion;
+        this.tipComunidad = tipoComunidad;
+        this.nomEntidad = "No aplica";
+        this.empresaPublica = false;
     }
 
     public boolean isEmpresaPublica() {
